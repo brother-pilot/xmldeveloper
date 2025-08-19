@@ -1,0 +1,29 @@
+﻿using System.Reflection;
+using System.Xml;
+using System.Xml.Xsl;
+
+namespace xmldeveloper.Services
+{
+    public class XmlConvertor
+    {
+        public void XSLTTransform()
+        {
+            string xmlPath = Path.Combine("Models","xml", "Data1.xml");
+            string xsltPath = Path.Combine("Models", "xslt", "Employees.xsl");
+            var document = new XmlDocument();
+            XslCompiledTransform xslt = new XslCompiledTransform();
+            xslt.Load(xsltPath);
+
+            using (XmlReader reader = XmlReader.Create(xmlPath))
+            using (Stream ms = new MemoryStream())
+            using (XmlWriter writer = XmlWriter.Create(ms))
+            {
+                xslt.Transform(reader, writer);
+                ms.Position = 0;
+                document.Load(ms);
+            }
+            XMLPrint.PrintToConsole(document);
+        }
+
+    }
+}
