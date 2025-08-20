@@ -2,8 +2,6 @@
 	<xsl:output method="xml" encoding = "utf-8" indent = "yes"/>
 
 	<xsl:key name="groups" match="/pricelist/book/author" use="." />
-
-	
 	
 	<xsl:template match="/">
 		<xsl:element name="root">

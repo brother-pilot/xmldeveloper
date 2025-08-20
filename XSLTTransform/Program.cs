@@ -1,4 +1,5 @@
 ﻿using xmldeveloper.Services;
+using static System.Net.Mime.MediaTypeNames;
 
 
 var xc = new XmlConvertor();
@@ -11,5 +12,5 @@ var dirProject = Directory.GetParent(
                 .ToString();
 var xmlPath = dirProject+"\\xmldeveloper\\Models\\xml\\Data1.xml";
 var xsltPath = dirProject +"\\xmldeveloper\\Models\\xslt\\Employees.xsl";
-var rez = xc.XSLTTransform(xmlPath, xsltPath);
+xc.XSLTTransformToFile(xmlPath, xsltPath,"resultCMD");
 Console.WriteLine("XSLT преобразование сделано!");

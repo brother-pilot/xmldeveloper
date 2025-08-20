@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Reflection.PortableExecutable;
 using System.Xml;
 using System.Xml.Xsl;
 
@@ -29,6 +30,19 @@ namespace xmldeveloper.Services
             string xmlPath = Path.Combine("Models", "xml", "Data1.xml");
             string xsltPath = Path.Combine("Models", "xslt", "Employees.xsl");
             return this.XSLTTransform(xmlPath, xsltPath);
+        }
+
+        public void XSLTTransformToFile(string xmlPath, string xsltPath, string fileName)
+        {
+            var document = new XmlDocument();
+            XslCompiledTransform xslt = new XslCompiledTransform();
+            xslt.Load(xsltPath);
+            using (XmlReader reader = XmlReader.Create(xmlPath))
+            using (XmlWriter writer = XmlWriter.Create(fileName, xslt.OutputSettings)) // учитывает настройки вывода
+            {
+                xslt.Transform(reader, writer);
+            }
+
         }
     }
 }
