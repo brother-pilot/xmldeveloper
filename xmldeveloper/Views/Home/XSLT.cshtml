@@ -1,0 +1,30 @@
+﻿@using xmldeveloper.Models
+@model List<Employee>
+
+
+<p>
+<p>
+    Employees: @(ViewData["xmldoc"])
+</p>
+</p>
+<h2>Список сотрудников:</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Сумма выплат</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Name</td>
+                <td>@e.SurName</td>
+                <td>@e.SumSalary руб.</td>
+            </tr>
+        }
+    </tbody>
+</table>

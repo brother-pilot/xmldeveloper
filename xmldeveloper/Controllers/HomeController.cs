@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Reflection;
 using xmldeveloper.Models;
 using xmldeveloper.Services;
 
@@ -16,15 +17,22 @@ namespace xmldeveloper.Controllers
 
         public IActionResult Index()
         {
-            var xc = new XmlConvertor();
-            xc.XSLTTransform();
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult XSLT()
         {
-            return View();
+            var xc = new XmlConvertor();
+            var rez = xc.XSLTTransform();
+            ViewData["xmldoc"] = rez;
+            List<Employee> collection = new List<Employee>();
+            var sal = new Salary(1.1m,"jane");
+            var em = new Employee("Kolya", "Pupkin");
+            em.AddSal(sal);
+            collection.Add(em);
+            return View(collection);
         }
+
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

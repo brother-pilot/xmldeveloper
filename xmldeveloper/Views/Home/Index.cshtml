@@ -1,8 +1,23 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    //Layout = null;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>XSLT Transform</title>
+</head>
+<body>
+    <!--<form action="/Home/Index">
+        <label>@ViewData["xmldoc"]</label>
+        <button type="submit">Запустить преобразование</button>
+        //реализовать вставку xml и xslt кода
+    </form>-->
+
+    <a asp-action="xslt" asp-controller="home"><button>Запустить программу</button></a>
+</body>
+</html>
+
+
