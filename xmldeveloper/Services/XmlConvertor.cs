@@ -6,10 +6,8 @@ namespace xmldeveloper.Services
 {
     public class XmlConvertor
     {
-        public XmlDocument XSLTTransform()
+        public XmlDocument XSLTTransform(string xmlPath, string xsltPath)
         {
-            string xmlPath = Path.Combine("Models","xml", "Data1.xml");
-            string xsltPath = Path.Combine("Models", "xslt", "Employees.xsl");
             var document = new XmlDocument();
             XslCompiledTransform xslt = new XslCompiledTransform();
             xslt.Load(xsltPath);
@@ -26,5 +24,11 @@ namespace xmldeveloper.Services
             return document;
         }
 
+        public XmlDocument XSLTTransform()
+        {
+            string xmlPath = Path.Combine("Models", "xml", "Data1.xml");
+            string xsltPath = Path.Combine("Models", "xslt", "Employees.xsl");
+            return this.XSLTTransform(xmlPath, xsltPath);
+        }
     }
 }

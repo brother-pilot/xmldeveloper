@@ -5,6 +5,8 @@ VisualStudioVersion = 17.9.34607.119
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "xmldeveloper", "xmldeveloper\xmldeveloper.csproj", "{5FDDB7AA-BCCC-4CD1-A89B-04F0B14307B5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XSLTTransform", "XSLTTransform\XSLTTransform.csproj", "{19F2E8F9-F58F-4130-85B7-7A0E748FA454}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{5FDDB7AA-BCCC-4CD1-A89B-04F0B14307B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5FDDB7AA-BCCC-4CD1-A89B-04F0B14307B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5FDDB7AA-BCCC-4CD1-A89B-04F0B14307B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{19F2E8F9-F58F-4130-85B7-7A0E748FA454}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19F2E8F9-F58F-4130-85B7-7A0E748FA454}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19F2E8F9-F58F-4130-85B7-7A0E748FA454}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19F2E8F9-F58F-4130-85B7-7A0E748FA454}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
