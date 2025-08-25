@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/css" href="001 books.css"?>
+<pricelist>
+	<book>
+		<title>XML и IE5</title>
+		<author  name="0">Алекс Гомер</author>
+		<price>200</price>
+	</book>
+
+	<book>
+		<title>XML jjj</title>
+		<author name="1">Алекс Гомер</author>
+		<price>200</price>
+	</book>
+
+	<book>
+		<title>Dinamic HTML</title>
+		<author  name="2">Алекс Хоумер</author>
+		<price>120</price>
+	</book>
+
+	<book>
+		<title>Технология XSLT</title>
+		<author  name="3">Алексей Валиков</author>
+		<price>150</price>
+	</book>
+</pricelist>
+

@@ -7,9 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="Models\xslt\Employees.xsl">
+    <None Update="Models\xslt\b.xsl">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Employees.cs</LastGenOutput>
+      <LastGenOutput>b.cs</LastGenOutput>
     </None>
   </ItemGroup>
 
