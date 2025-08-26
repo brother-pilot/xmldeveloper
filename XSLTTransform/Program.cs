@@ -10,7 +10,7 @@ var dirProject = Directory.GetParent(
                         .ToString())
                     .ToString())
                 .ToString();
-var xmlPath = dirProject+"\\xmldeveloper\\Models\\xml\\Data1.xml";
+var xmlPath = dirProject+"\\xmldeveloper\\Models\\xml\\Data2.xml";
 var xsltPath = dirProject +"\\xmldeveloper\\Models\\xslt\\Employees.xsl";
 xc.XSLTTransformToFile(xmlPath, xsltPath,"resultCMD");
 Console.WriteLine("XSLT преобразование сделано!");
