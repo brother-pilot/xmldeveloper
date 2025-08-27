@@ -11,6 +11,7 @@
 
 	<xsl:template match="/">
 		<xsl:choose>
+			<!-- Обработка файла Data1 -->
 			<xsl:when test="/Pay/item">
 				<xsl:element name="Employees">
 					<xsl:variable name="names" select="/Pay/item[generate-id(.) = generate-id(key('groupsNameSernameData1',concat(@name, @surname)))]" />
@@ -28,8 +29,8 @@
 				</xsl:element>
 			</xsl:when>
 
-		
-		
+
+			<!-- Обработка файла Data2 -->
 			<xsl:when test="/Pay//item">
 				<xsl:element name="Employees">
 					<xsl:variable name="names" select="/Pay/*/item[generate-id(.) = generate-id(key('groupsNameSernameData2',concat(@name, @surname)))]" />
