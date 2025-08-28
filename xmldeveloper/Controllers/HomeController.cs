@@ -24,14 +24,8 @@ namespace xmldeveloper.Controllers
         {
             var xc = new XmlConvertor();
             var rezDoc = xc.XSLTTransform();
-            rezDoc=xc.AddSumAtrrib(rezDoc);
-
-            ViewData["xmldoc"] = rezDoc;
-            List<Employee> collection = new List<Employee>();
-            var sal = new Salary(1.1m,"jane");
-            var em = new Employee("Kolya", "Pupkin");
-            em.AddSal(sal);
-            collection.Add(em);
+            rezDoc= EmployeeConverter.AddSumAtrrib(rezDoc);
+            List<Employee> collection = EmployeeConverter.TransformToCollection(rezDoc);
             return View(collection);
         }
 

@@ -45,33 +45,6 @@ namespace xmldeveloper.Services
 
         }
 
-        public XmlDocument AddSumAtrrib(XmlDocument doc)
-        {
-            XmlElement root = doc.DocumentElement;
-            if (root.HasChildNodes)
-            {
-                foreach (XmlElement e in root.ChildNodes)
-                {
-                    XmlAttribute nameAttr = doc.CreateAttribute("sum");
-                    double sum = 0;
-                    foreach (XmlNode salary in e.ChildNodes)
-                    {
-                        foreach (XmlAttribute a in salary.Attributes)
-                        {
-                            if (a.Name == "amount")
-                            {
-                                double amount = 0;
-                                double.TryParse(a.Value.Replace('.', ','), out amount);
-                                sum += amount;
-                            }
-                        }   
-                    }
-                    nameAttr.Value=sum.ToString();
-                    var tt = e.Attributes.Append(nameAttr);
-                }
-            }
-            //XMLPrint.PrintToConsole(doc);
-            return doc;
-        }
+       
     }
 }
