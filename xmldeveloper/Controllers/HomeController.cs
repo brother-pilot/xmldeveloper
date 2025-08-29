@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Xml;
+using System.Xml.XPath;
 using xmldeveloper.Models;
 using xmldeveloper.Services;
 
@@ -42,6 +43,36 @@ namespace xmldeveloper.Controllers
             root.SetAttribute("sumsalary",sum.ToString());
             rezDoc.Save(xmlPath);
             return "Добавление атрибута sumsalary в файл Data1.xml сделано!";
+        }
+
+        public IActionResult AddItemToData1()
+        {
+            return View(); 
+        }
+
+
+        public IActionResult SaveDataToData1(string name, string surname, string amount, string mount)
+        {
+            var xc = new XmlConvertor();
+            var rezDoc = xc.XMLReader(xmlPath);
+            //путь попроще
+            XPathNavigator navigator = rezDoc.CreateNavigator();
+            navigator.MoveToChild("Pay", "");
+            navigator.AppendChild($"<item name=\"{name}\" surname=\"{surname}\" amount=\"{amount}\" mount=\"{mount}\" />");
+            //путь посложнее
+            //XmlElement root = rezDoc.DocumentElement;
+            //XmlAttribute attrName = rezDoc.CreateAttribute("name");
+            //attrName.Value = name;
+            //XmlAttribute attrSurame = rezDoc.CreateAttribute("surname");
+            //attrSurame.Value = surname;
+            //XmlAttribute attrAmount = rezDoc.CreateAttribute("amount");
+            //attrAmount.Value = amount.ToString();
+            //XmlAttribute nattrMount = rezDoc.CreateAttribute("mount");
+            //nattrMount.Value = mount;
+            //var item = new XmlNode();
+            //root.AppendChild(item);
+            rezDoc.Save(xmlPath);
+            return Redirect("~/Home/XSLT");
         }
 
 

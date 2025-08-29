@@ -1,0 +1,40 @@
+﻿@{
+    //Layout = null;
+}
+
+<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>form AddItemToData</title>
+</head>
+<body>
+    <form method="post" action="~/Home/SaveDataToData1">
+        <label>Name:</label><br />
+        <input type="text" name="name" required="required" /><br />
+        <label>Surname:</label><br />
+        <input type="text" name="surname" required="required" /><br />
+        <label>Amount:</label><br />
+        <input type="number" name="amount" step="0.01" min="0" max="10000" required="required" autocomplete="off" /><br />
+        <label>Mount:</label><br />
+        <input type="month" name="mount" list="mount" required="required" placeholder="march" autocomplete="off" /><br />
+        <datalist id="mount">
+            <option value="january">January</option>
+            <option value="february">February</option>
+            <option value="march">March</option>
+            <option value="april">April</option>
+            <option value="may">May</option>
+            <option value="june">June</option>
+            <option value="july">July</option>
+            <option value="august">August</option>
+            <option value="september">September</option>
+            <option value="october">October</option>
+            <option value="november">November</option>
+            <option value="december">December</option>
+        </datalist>
+
+        <input type="submit" value="Сохранить данные" />
+    </form>
+</body>
+</html>
+
