@@ -6,7 +6,7 @@ using xmldeveloper.DI;
 
 namespace xmldeveloper.Services
 {
-    public class XmlConvertor: IXmlConvertor
+    public class XMLConvertor: IXMLConvertor
     {
         public XmlDocument XSLTTransform(string xmlPath, string xsltPath)
         {

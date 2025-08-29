@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Xml;
 using System.Xml.XPath;
+using xmldeveloper.DI;
 using xmldeveloper.Models;
 using xmldeveloper.Services;
 
@@ -12,12 +13,20 @@ namespace xmldeveloper.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IEmployeeConverter _ec;
+        private readonly IXMLCalculator _calc;
+        private readonly IXMLConvertor _xconv;
+
         private readonly string xmlPath = Path.Combine("Models", "xml", "Data1.xml");
         private readonly string xsltPath = Path.Combine("Models", "xslt", "Employees.xsl");
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, IEmployeeConverter ec,
+            IXMLCalculator calc, IXMLConvertor xc)
         {
             _logger = logger;
+            _ec = ec;
+            _calc = calc;
+            _xconv = xc;
         }
 
         public IActionResult Index()
@@ -27,19 +36,17 @@ namespace xmldeveloper.Controllers
 
         public IActionResult XSLT()
         {
-            var xc = new XmlConvertor();
-            var rezDoc = xc.XSLTTransform(xmlPath, xsltPath); 
-            rezDoc= EmployeeConverter.AddSumAtrrib(rezDoc);
-            List<Employee> collection = EmployeeConverter.TransformToCollection(rezDoc);
+            var rezDoc = _xconv.XSLTTransform(xmlPath, xsltPath); 
+            rezDoc= _ec.AddSumAtrrib(rezDoc);
+            List<Employee> collection = _ec.TransformToCollection(rezDoc);
             return View(collection);
         }
 
         public string ModificateData1()
         {
-            var xc = new XmlConvertor();
-            var rezDoc = xc.XMLReader(xmlPath);
+            var rezDoc = _xconv.XMLReader(xmlPath);
             XmlElement root = rezDoc.DocumentElement;
-            decimal sum = EmployeeConverter.CalculateSum(root);
+            decimal sum = _calc.CalculateSum(root);
             root.SetAttribute("sumsalary",sum.ToString());
             rezDoc.Save(xmlPath);
             return "Добавление атрибута sumsalary в файл Data1.xml сделано!";
@@ -53,8 +60,7 @@ namespace xmldeveloper.Controllers
 
         public IActionResult SaveDataToData1(string name, string surname, string amount, string mount)
         {
-            var xc = new XmlConvertor();
-            var rezDoc = xc.XMLReader(xmlPath);
+            var rezDoc = _xconv.XMLReader(xmlPath);
             //путь попроще
             XPathNavigator navigator = rezDoc.CreateNavigator();
             navigator.MoveToChild("Pay", "");

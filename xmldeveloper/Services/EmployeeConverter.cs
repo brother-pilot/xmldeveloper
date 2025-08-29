@@ -1,11 +1,19 @@
 ﻿using System.Xml;
+using xmldeveloper.DI;
 using xmldeveloper.Models;
 
 namespace xmldeveloper.Services
 {
-    public static class EmployeeConverter
+    public class EmployeeConverter: IEmployeeConverter
     {
-        public static XmlDocument AddSumAtrrib(XmlDocument doc)
+        private IXMLCalculator XMLCalculator { get; }
+
+        public EmployeeConverter(IXMLCalculator c)
+        {
+            XMLCalculator = c;
+        }
+
+        public XmlDocument AddSumAtrrib(XmlDocument doc)
         {
             XmlElement root = doc.DocumentElement;
             if (root.HasChildNodes)
@@ -13,7 +21,7 @@ namespace xmldeveloper.Services
                 foreach (XmlElement e in root.ChildNodes)
                 {
                     XmlAttribute nameAttr = doc.CreateAttribute("sum");
-                    nameAttr.Value = CalculateSum(e).ToString();
+                    nameAttr.Value = XMLCalculator.CalculateSum(e).ToString();
                     e.Attributes.Append(nameAttr);
                 }
             }
@@ -21,25 +29,7 @@ namespace xmldeveloper.Services
             return doc;
         }
 
-        public static decimal CalculateSum(XmlElement e)
-        {
-            decimal sum = 0;
-            foreach (XmlNode salary in e.ChildNodes)
-            {
-                foreach (XmlAttribute a in salary.Attributes)
-                {
-                    if (a.Name == "amount")
-                    {
-                        decimal amount = 0;
-                        decimal.TryParse(a.Value.Replace('.', ','), out amount);
-                        sum += amount;
-                    }
-                }
-            }
-            return sum;
-        }
-
-        public static List<Employee> TransformToCollection(XmlDocument doc)
+        public List<Employee> TransformToCollection(XmlDocument doc)
         {
             List<Employee> collection = new List<Employee>();
             XmlElement root = doc.DocumentElement;

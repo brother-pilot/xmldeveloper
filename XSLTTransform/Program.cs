@@ -2,7 +2,7 @@
 using static System.Net.Mime.MediaTypeNames;
 
 
-var xc = new XmlConvertor();
+var xc = new XMLConvertor();
 var dirProject = Directory.GetParent(
                     Directory.GetParent(
                         Directory.GetParent(

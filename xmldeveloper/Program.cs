@@ -1,9 +1,17 @@
 
 
+using System.Xml;
+using xmldeveloper.DI;
+using xmldeveloper.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<IXMLCalculator, XMLCalculator>()
+    .AddScoped<IXMLConvertor, XMLConvertor>()
+    .AddScoped<IEmployeeConverter, EmployeeConverter>();
 
 var app = builder.Build();
 
