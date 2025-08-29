@@ -13,7 +13,7 @@ namespace xmldeveloper.Services
                 foreach (XmlElement e in root.ChildNodes)
                 {
                     XmlAttribute nameAttr = doc.CreateAttribute("sum");
-                    nameAttr.Value = CalculateSum(e);
+                    nameAttr.Value = CalculateSum(e).ToString();
                     e.Attributes.Append(nameAttr);
                 }
             }
@@ -21,7 +21,7 @@ namespace xmldeveloper.Services
             return doc;
         }
 
-        private static string CalculateSum(XmlElement e)
+        public static decimal CalculateSum(XmlElement e)
         {
             decimal sum = 0;
             foreach (XmlNode salary in e.ChildNodes)
@@ -36,7 +36,7 @@ namespace xmldeveloper.Services
                     }
                 }
             }
-            return sum.ToString();
+            return sum;
         }
 
         public static List<Employee> TransformToCollection(XmlDocument doc)

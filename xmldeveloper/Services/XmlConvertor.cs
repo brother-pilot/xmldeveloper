@@ -2,10 +2,11 @@
 using System.Reflection.PortableExecutable;
 using System.Xml;
 using System.Xml.Xsl;
+using xmldeveloper.DI;
 
 namespace xmldeveloper.Services
 {
-    public class XmlConvertor
+    public class XmlConvertor: IXmlConvertor
     {
         public XmlDocument XSLTTransform(string xmlPath, string xsltPath)
         {
@@ -21,15 +22,19 @@ namespace xmldeveloper.Services
                 ms.Position = 0;
                 document.Load(ms);
             }
-            XMLPrint.PrintToConsole(document);
+            //XMLPrint.PrintToConsole(document);
             return document;
         }
 
-        public XmlDocument XSLTTransform()
+        public XmlDocument XMLReader(string xmlPath)
         {
-            string xmlPath = Path.Combine("Models", "xml", "Data1.xml");
-            string xsltPath = Path.Combine("Models", "xslt", "Employees.xsl");
-            return this.XSLTTransform(xmlPath, xsltPath);
+            var document = new XmlDocument();
+            using (XmlReader reader = XmlReader.Create(xmlPath))
+            {
+                document.Load(reader);
+            }
+            //XMLPrint.PrintToConsole(document);
+            return document;
         }
 
         public void XSLTTransformToFile(string xmlPath, string xsltPath, string fileName)
@@ -42,7 +47,6 @@ namespace xmldeveloper.Services
             {
                 xslt.Transform(reader, writer);
             }
-
         }
 
        

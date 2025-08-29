@@ -1,12 +1,15 @@
 ﻿@using xmldeveloper.Models
 @model List<Employee>
 
+<!DOCTYPE html>
 
-<p>
-<p>
-    Employees: @(ViewData["xmldoc"])
-</p>
-</p>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>XSLT Transform</title>
+</head>
+<body>
+
 <h2>Список сотрудников:</h2>
 
 <table>
@@ -28,3 +31,12 @@
         }
     </tbody>
 </table>
+
+<p>
+        <br>
+        <br>
+        <a asp-action="ModificateData1" asp-controller="home"><button>Добавить в файл Data1.xml аттрибуты суммы всего заработка</button></a>
+</p>
+
+</body>
+</html>
